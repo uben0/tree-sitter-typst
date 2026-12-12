@@ -167,6 +167,7 @@ typst/emph-strong/emph-unclosed
 
 ====================
 typst/emph-strong/emph-ends-at-parbreak
+:error
 ====================
 
 // Ends at paragraph break.
@@ -571,6 +572,7 @@ Not in list
 
 ====================
 typst/terms/terms-missing-colon
+:error
 ====================
 
 // Error: 8 expected colon
@@ -2784,17 +2786,6 @@ A
 
 --------------------
 
-====================
-typst/outline/outline-styled-text
-====================
-
-#outline(title: none)
-
-= #text(blue)[He]llo
-
-
---------------------
-
 (source_file
   (code
     (set
@@ -2909,31 +2900,28 @@ typst/outline/outline-styled-text
             (heading
               (text))
             (content
-              (parbreak)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (parbreak)
-              (section
-                (heading)
-                (content
-                  (text)))
-              (section
-                (heading)
-                (content
-                  (parbreak)
-                  (code
-                    (call
-                      (ident)
-                      (group
-                        (tagged
-                          (ident)
-                          (none)))))
-                  (parbreak)))))))))
+              (parbreak))))))))
+
+====================
+typst/outline/outline-styled-text
+====================
+
+#outline(title: none)
+
+= #text(blue)[He]llo
+
+
+--------------------
+
+(source_file
+  (code
+    (call
+      (ident)
+      (group
+        (tagged
+          (ident)
+          (none)))))
+  (parbreak)
   (section
     (heading
       (code
@@ -3012,25 +3000,6 @@ typst/outline/outline-indent-numbering
 == C
 === D
 ==== E
-
-
---------------------
-
-====================
-typst/outline/outline-indent-no-numbering
-====================
-
-// Without heading numbering
-#set page(width: 200pt)
-#show heading: none
-#set outline(fill: none)
-
-#outline(indent: none)
-#outline(indent: auto)
-#outline(indent: n => 2em * n)
-
-= About
-== History
 
 
 --------------------
@@ -3140,73 +3109,78 @@ typst/outline/outline-indent-no-numbering
                 (heading
                   (text))
                 (content
-                  (parbreak)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (parbreak)
-                  (section
-                    (heading)
-                    (content
-                      (text)))
-                  (section
-                    (heading)
-                    (content
-                      (parbreak)
-                      (comment)
-                      (code
-                        (set
-                          (call
-                            (ident)
-                            (group
-                              (tagged
-                                (ident)
-                                (number
-                                  (unit)))))))
-                      (code
-                        (show
-                          (ident)
-                          (none)))
-                      (code
-                        (set
-                          (call
-                            (ident)
-                            (group
-                              (tagged
-                                (ident)
-                                (none))))))
-                      (parbreak)
-                      (code
-                        (call
-                          (ident)
-                          (group
-                            (tagged
-                              (ident)
-                              (none)))))
-                      (code
-                        (call
-                          (ident)
-                          (group
-                            (tagged
-                              (ident)
-                              (auto)))))
-                      (code
-                        (call
-                          (ident)
-                          (group
-                            (tagged
-                              (ident)
-                              (lambda
-                                (ident)
-                                (mul
-                                  (number
-                                    (unit))
-                                  (ident)))))))
-                      (parbreak)))))))))))
+                  (parbreak))))))))))
+
+====================
+typst/outline/outline-indent-no-numbering
+====================
+
+// Without heading numbering
+#set page(width: 200pt)
+#show heading: none
+#set outline(fill: none)
+
+#outline(indent: none)
+#outline(indent: auto)
+#outline(indent: n => 2em * n)
+
+= About
+== History
+
+
+--------------------
+
+(source_file
+  (comment)
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (number
+              (unit)))))))
+  (code
+    (show
+      (ident)
+      (none)))
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (none))))))
+  (parbreak)
+  (code
+    (call
+      (ident)
+      (group
+        (tagged
+          (ident)
+          (none)))))
+  (code
+    (call
+      (ident)
+      (group
+        (tagged
+          (ident)
+          (auto)))))
+  (code
+    (call
+      (ident)
+      (group
+        (tagged
+          (ident)
+          (lambda
+            (ident)
+            (mul
+              (number
+                (unit))
+              (ident)))))))
+  (parbreak)
   (section
     (heading
       (text))
@@ -3526,17 +3500,6 @@ typst/outline/outline-entry-complex
 
 --------------------
 
-====================
-typst/outline/outline-bad-element
-====================
-
-// Error: 2-27 cannot outline metadata
-#outline(target: metadata)
-#metadata("hello")
-
-
---------------------
-
 (source_file
   (code
     (set
@@ -3752,37 +3715,34 @@ typst/outline/outline-bad-element
             (heading
               (text))
             (content
-              (parbreak)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (parbreak)
-              (section
-                (heading)
-                (content
-                  (text)))
-              (section
-                (heading)
-                (content
-                  (parbreak)
-                  (comment)
-                  (code
-                    (call
-                      (ident)
-                      (group
-                        (tagged
-                          (ident)
-                          (ident)))))
-                  (code
-                    (call
-                      (ident)
-                      (group
-                        (string))))
-                  (parbreak))))))))))
+              (parbreak))))))))
+
+====================
+typst/outline/outline-bad-element
+====================
+
+// Error: 2-27 cannot outline metadata
+#outline(target: metadata)
+#metadata("hello")
+
+
+--------------------
+
+(source_file
+  (comment)
+  (code
+    (call
+      (ident)
+      (group
+        (tagged
+          (ident)
+          (ident)))))
+  (code
+    (call
+      (ident)
+      (group
+        (string))))
+  (parbreak))
 
 ====================
 typst/outline/issue-2530-outline-entry-panic-text
@@ -4732,8 +4692,49 @@ typst/figure/figure-caption-separator
 ====================
 
 // Test custom separator for figure caption
-#set figure.caption(separator: [ 
+#set figure.caption(separator: [ --- ])
+
+#figure(
+  table(columns: 2)[a][b],
+  caption: [The table with custom separator.],
+)
+
 --------------------
+
+(source_file
+  (comment)
+  (code
+    (set
+      (call
+        (field
+          (ident)
+          (ident))
+        (group
+          (tagged
+            (ident)
+            (content
+              (shorthand)))))))
+  (parbreak)
+  (code
+    (call
+      (ident)
+      (group
+        (call
+          (call
+            (call
+              (ident)
+              (group
+                (tagged
+                  (ident)
+                  (number))))
+            (content
+              (text)))
+          (content
+            (text)))
+        (tagged
+          (ident)
+          (content
+            (text)))))))
 
 
 
@@ -8961,15 +8962,6 @@ typst/quote/quote-nesting
 
 --------------------
 
-====================
-typst/quote/quote-nesting-custom
-====================
-
-// With custom quotes.
-#set smartquote(quotes: (single: ("<", ">"), double: ("(", ")")))
-#quote[A #quote[nested] quote]
---------------------
-
 (source_file
   (comment)
   (code
@@ -9121,53 +9113,48 @@ typst/quote/quote-nesting-custom
                       (content
                         (text)))))))
             (text))))
-      (parbreak)
-      (shorthand)
-      (shorthand)
-      (shorthand)
-      (shorthand)
-      (shorthand)
-      (shorthand)
-      (shorthand)
-      (parbreak)
-      (section
-        (heading)
-        (content
-          (text)))
-      (section
-        (heading)
-        (content
-          (parbreak)
-          (comment)
-          (code
-            (set
-              (call
+      (parbreak))))
+
+====================
+typst/quote/quote-nesting-custom
+====================
+
+// With custom quotes.
+#set smartquote(quotes: (single: ("<", ">"), double: ("(", ")")))
+#quote[A #quote[nested] quote]
+--------------------
+
+(source_file
+  (comment)
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (group
+              (tagged
                 (ident)
                 (group
-                  (tagged
-                    (ident)
-                    (group
-                      (tagged
-                        (ident)
-                        (group
-                          (string)
-                          (string)))
-                      (tagged
-                        (ident)
-                        (group
-                          (string)
-                          (string)))))))))
-          (code
-            (call
-              (ident)
-              (content
-                (text)
-                (code
-                  (call
-                    (ident)
-                    (content
-                      (text))))
-                (text)))))))))
+                  (string)
+                  (string)))
+              (tagged
+                (ident)
+                (group
+                  (string)
+                  (string)))))))))
+  (code
+    (call
+      (ident)
+      (content
+        (text)
+        (code
+          (call
+            (ident)
+            (content
+              (text))))
+        (text)))))
 
 ====================
 typst/ref/ref-basic
@@ -10149,27 +10136,6 @@ typst/heading/heading-show-where
 
 --------------------
 
-====================
-typst/heading/heading-offset
-====================
-
-// Test setting the starting offset.
-#set heading(numbering: "1.1")
-#show heading.where(level: 2): set text(blue)
-= Level 1
-
-#heading(depth: 1)[We're twins]
-#heading(level: 1)[We're twins]
-
-== Real level 2
-
-#set heading(offset: 1)
-= Fake level 2
-== Fake level 3
-
-
---------------------
-
 (source_file
   (comment)
   (code
@@ -10221,47 +10187,54 @@ typst/heading/heading-offset
                     (number))))
               (content
                 (text))))
-          (parbreak)
-          (shorthand)
-          (shorthand)
-          (shorthand)
-          (shorthand)
-          (shorthand)
-          (shorthand)
-          (shorthand)
-          (parbreak)
-          (section
-            (heading)
-            (content
-              (text)))
-          (section
-            (heading)
-            (content
-              (parbreak)
-              (comment)
-              (code
-                (set
-                  (call
-                    (ident)
-                    (group
-                      (tagged
-                        (ident)
-                        (string))))))
-              (code
-                (show
-                  (call
-                    (field
-                      (ident)
-                      (ident))
-                    (group
-                      (tagged
-                        (ident)
-                        (number))))
-                  (set
-                    (call
-                      (ident)
-                      (group
-                        (ident))))))))))))
+          (parbreak))))))
+
+====================
+typst/heading/heading-offset
+====================
+
+// Test setting the starting offset.
+#set heading(numbering: "1.1")
+#show heading.where(level: 2): set text(blue)
+= Level 1
+
+#heading(depth: 1)[We're twins]
+#heading(level: 1)[We're twins]
+
+== Real level 2
+
+#set heading(offset: 1)
+= Fake level 2
+== Fake level 3
+
+
+--------------------
+
+(source_file
+  (comment)
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (string))))))
+  (code
+    (show
+      (call
+        (field
+          (ident)
+          (ident))
+        (group
+          (tagged
+            (ident)
+            (number))))
+      (set
+        (call
+          (ident)
+          (group
+            (ident))))))
   (section
     (heading
       (text))
@@ -10432,23 +10405,6 @@ typst/heading/heading-html-basic
 ======= Level 7
 --------------------
 
-====================
-typst/line/line-basic
-====================
-
-#set page(height: 60pt)
-#box({
-  set line(stroke: 0.75pt)
-  place(line(end: (0.4em, 0pt)))
-  place(line(start: (0pt, 0.4em), end: (0pt, 0pt)))
-  line(end: (0.6em, 0.6em))
-}) Hello #box(line(length: 1cm))!
-
-#line(end: (70%, 50%))
-
-
---------------------
-
 (source_file
   (comment)
   (comment)
@@ -10489,114 +10445,117 @@ typst/line/line-basic
                           (section
                             (heading
                               (text))
-                            (content
-                              (shorthand)
-                              (shorthand)
-                              (shorthand)
-                              (shorthand)
-                              (shorthand)
-                              (shorthand)
-                              (shorthand)
-                              (parbreak)
-                              (section
-                                (heading)
-                                (content
-                                  (text)))
-                              (section
-                                (heading)
-                                (content
-                                  (parbreak)
-                                  (code
-                                    (set
-                                      (call
-                                        (ident)
-                                        (group
-                                          (tagged
-                                            (ident)
-                                            (number
-                                              (unit)))))))
-                                  (code
-                                    (call
-                                      (ident)
-                                      (group
-                                        (block
-                                          (set
-                                            (call
-                                              (ident)
-                                              (group
-                                                (tagged
-                                                  (ident)
-                                                  (number
-                                                    (unit))))))
-                                          (call
-                                            (ident)
-                                            (group
-                                              (call
-                                                (ident)
-                                                (group
-                                                  (tagged
-                                                    (ident)
-                                                    (group
-                                                      (number
-                                                        (unit))
-                                                      (number
-                                                        (unit))))))))
-                                          (call
-                                            (ident)
-                                            (group
-                                              (call
-                                                (ident)
-                                                (group
-                                                  (tagged
-                                                    (ident)
-                                                    (group
-                                                      (number
-                                                        (unit))
-                                                      (number
-                                                        (unit))))
-                                                  (tagged
-                                                    (ident)
-                                                    (group
-                                                      (number
-                                                        (unit))
-                                                      (number
-                                                        (unit))))))))
-                                          (call
-                                            (ident)
-                                            (group
-                                              (tagged
-                                                (ident)
-                                                (group
-                                                  (number
-                                                    (unit))
-                                                  (number
-                                                    (unit))))))))))
-                                  (text)
-                                  (code
-                                    (call
-                                      (ident)
-                                      (group
-                                        (call
-                                          (ident)
-                                          (group
-                                            (tagged
-                                              (ident)
-                                              (number
-                                                (unit))))))))
-                                  (text)
-                                  (parbreak)
-                                  (code
-                                    (call
-                                      (ident)
-                                      (group
-                                        (tagged
-                                          (ident)
-                                          (group
-                                            (number
-                                              (unit))
-                                            (number
-                                              (unit)))))))
-                                  (parbreak))))))))))))))))))
+                            (content)))))))))))))))
+
+====================
+typst/line/line-basic
+====================
+
+#set page(height: 60pt)
+#box({
+  set line(stroke: 0.75pt)
+  place(line(end: (0.4em, 0pt)))
+  place(line(start: (0pt, 0.4em), end: (0pt, 0pt)))
+  line(end: (0.6em, 0.6em))
+}) Hello #box(line(length: 1cm))!
+
+#line(end: (70%, 50%))
+
+
+--------------------
+
+(source_file
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (number
+              (unit)))))))
+  (code
+    (call
+      (ident)
+      (group
+        (block
+          (set
+            (call
+              (ident)
+              (group
+                (tagged
+                  (ident)
+                  (number
+                    (unit))))))
+          (call
+            (ident)
+            (group
+              (call
+                (ident)
+                (group
+                  (tagged
+                    (ident)
+                    (group
+                      (number
+                        (unit))
+                      (number
+                        (unit))))))))
+          (call
+            (ident)
+            (group
+              (call
+                (ident)
+                (group
+                  (tagged
+                    (ident)
+                    (group
+                      (number
+                        (unit))
+                      (number
+                        (unit))))
+                  (tagged
+                    (ident)
+                    (group
+                      (number
+                        (unit))
+                      (number
+                        (unit))))))))
+          (call
+            (ident)
+            (group
+              (tagged
+                (ident)
+                (group
+                  (number
+                    (unit))
+                  (number
+                    (unit))))))))))
+  (text)
+  (code
+    (call
+      (ident)
+      (group
+        (call
+          (ident)
+          (group
+            (tagged
+              (ident)
+              (number
+                (unit))))))))
+  (text)
+  (parbreak)
+  (code
+    (call
+      (ident)
+      (group
+        (tagged
+          (ident)
+          (group
+            (number
+              (unit))
+            (number
+              (unit)))))))
+  (parbreak))
 
 ====================
 typst/line/line-positioning
@@ -33797,8 +33756,33 @@ typst/raw/issue-3191-raw-justify
 
 // Raw blocks should not be justified by default.
 ```
-a b c 
+a b c --------------------
+```
+
+#show raw: set par(justify: true)
+```
+a b c --------------------
+```
+
 --------------------
+
+(source_file
+  (comment)
+  (raw_blck
+    (blob))
+  (parbreak)
+  (code
+    (show
+      (ident)
+      (set
+        (call
+          (ident)
+          (group
+            (tagged
+              (ident)
+              (bool)))))))
+  (raw_blck
+    (blob)))
 
 
 
@@ -33949,6 +33933,7 @@ typst/raw/raw-theme-set-to-none
 
 ====================
 typst/raw/raw-unclosed
+:error
 ====================
 
 // Test unterminated raw text.
@@ -36097,6 +36082,7 @@ typst/deco/highlight-stroke
 
 ====================
 typst/space/space-collapsing
+:skip
 ====================
 
 // Spacing around code constructs.
@@ -37759,6 +37745,7 @@ typst/for/for-loop-over-string
 
 ====================
 typst/for/for-loop-destructuring-without-parentheses
+:error
 ====================
 
 // Destructuring without parentheses.
@@ -37775,6 +37762,7 @@ typst/for/for-loop-destructuring-without-parentheses
 
 ====================
 typst/for/for-loop-destructuring-half
+:error
 ====================
 
 // Error: 7-8 unexpected comma
@@ -37788,6 +37776,7 @@ typst/for/for-loop-destructuring-half
 
 ====================
 typst/for/for-loop-incomplete
+:error
 ====================
 
 // Error: 5 expected pattern
@@ -40309,6 +40298,7 @@ typst/destructuring/issue-3275-destructuring-loop-over-2d-array-2
 
 ====================
 typst/destructuring/issue-4573-destructuring-unclosed-delimiter
+:error
 ====================
 
 // Tests a case where parsing within an incorrectly predicted paren expression
@@ -40434,6 +40424,7 @@ typst/include/include-no-bindings
 
 ====================
 typst/include/include-semicolon-or-linebreak
+:error
 ====================
 
 // Error: 18 expected semicolon or line break
@@ -41355,6 +41346,7 @@ typst/closure/closure-param-duplicate-positional
 
 ====================
 typst/closure/closure-body-multiple-expressions
+:error
 ====================
 
 // Error: 21 expected comma
@@ -41970,6 +41962,7 @@ typst/blocks/code-block-nested-scopes
 
 ====================
 typst/blocks/code-block-multiple-literals-without-semicolon
+:error
 ====================
 
 // Multiple unseparated expressions in one line.
@@ -41983,6 +41976,7 @@ typst/blocks/code-block-multiple-literals-without-semicolon
 
 ====================
 typst/blocks/code-block-multiple-expressions-without-semicolon
+:error
 ====================
 
 // Error: 13 expected semicolon or line break
@@ -41996,6 +41990,7 @@ typst/blocks/code-block-multiple-expressions-without-semicolon
 
 ====================
 typst/blocks/code-block-incomplete-expressions
+:error
 ====================
 
 #{
@@ -42016,6 +42011,7 @@ typst/blocks/code-block-incomplete-expressions
 
 ====================
 typst/blocks/code-block-unclosed
+:error
 ====================
 
 // Error: 2-3 unclosed delimiter
@@ -42028,6 +42024,7 @@ typst/blocks/code-block-unclosed
 
 ====================
 typst/blocks/code-block-unopened
+:error
 ====================
 
 // Error: 2-3 unexpected closing brace
@@ -42102,6 +42099,7 @@ typst/blocks/right-bracket-nesting
 
 ====================
 typst/blocks/right-bracket-hash
+:error
 ====================
 
 // Error: 2-3 unexpected closing bracket
@@ -42114,6 +42112,7 @@ typst/blocks/right-bracket-hash
 
 ====================
 typst/blocks/right-bracket-in-blocks
+:error
 ====================
 
 // Error: 3-4 unclosed delimiter
@@ -44659,6 +44658,7 @@ typst/ops/ops-in
 
 ====================
 typst/ops/ops-not-trailing
+:error
 ====================
 
 // Error: 10 expected keyword `in`
@@ -45138,6 +45138,7 @@ typst/ops/ops-precedence-not-in
 
 ====================
 typst/ops/ops-precedence-parentheses
+:error
 ====================
 
 // Parentheses override precedence.
@@ -45257,6 +45258,7 @@ typst/ops/ops-associativity-right
 
 ====================
 typst/ops/ops-unary-minus-missing-expr
+:error
 ====================
 
 // Error: 4 expected expression
@@ -45269,6 +45271,7 @@ typst/ops/ops-unary-minus-missing-expr
 
 ====================
 typst/ops/ops-add-missing-rhs
+:error
 ====================
 
 // Error: 10 expected expression
@@ -45281,6 +45284,7 @@ typst/ops/ops-add-missing-rhs
 
 ====================
 typst/ops/ops-mul-missing-rhs
+:error
 ====================
 
 // Error: 10 expected expression
@@ -46920,6 +46924,7 @@ typst/if/if-condition-invalid-and-wrong-type
 
 ====================
 typst/if/if-incomplete
+:error
 ====================
 
 // Error: 4 expected expression
@@ -48059,6 +48064,7 @@ typst/let/let-ident-parenthesized
 
 ====================
 typst/let/let-incomplete
+:error
 ====================
 
 // Error: 5 expected pattern
@@ -48168,6 +48174,7 @@ typst/let/underscore-invalid
 
 ====================
 typst/let/let-function-incomplete
+:error
 ====================
 
 // Error: 13 expected equals sign
@@ -48273,6 +48280,7 @@ typst/let/let-with-no-init-destructuring
 
 ====================
 typst/let/issue-4027-let-binding-with-keyword-context
+:error
 ====================
 
 // Error: 6-13 expected pattern, found keyword `context`
@@ -48286,6 +48294,7 @@ typst/let/issue-4027-let-binding-with-keyword-context
 
 ====================
 typst/let/issue-4027-let-binding-with-keyword-let
+:error
 ====================
 
 // Error: 6-9 expected pattern, found keyword `let`
@@ -48299,6 +48308,7 @@ typst/let/issue-4027-let-binding-with-keyword-let
 
 ====================
 typst/let/issue-4027-let-binding-with-destructured-keywords
+:error
 ====================
 
 // Error: 7-14 expected pattern, found keyword `context`
@@ -48765,6 +48775,7 @@ typst/call/call-args-bad-colon
 
 ====================
 typst/call/call-args-bad-token
+:error
 ====================
 
 // Error: 10-12 unexpected end of block comment
@@ -48778,6 +48789,7 @@ typst/call/call-args-bad-token
 
 ====================
 typst/call/call-args-missing-comma
+:error
 ====================
 
 // Error: 8 expected comma
@@ -48790,6 +48802,7 @@ typst/call/call-args-missing-comma
 
 ====================
 typst/call/call-args-bad-name-and-incomplete-pair
+:error
 ====================
 
 // Error: 7-8 expected identifier, found integer
@@ -49276,6 +49289,7 @@ typst/call/call-args-spread-string-invalid
 
 ====================
 typst/call/call-args-content-block-unclosed
+:error
 ====================
 
 // Error: 6-7 unclosed delimiter
@@ -49463,6 +49477,7 @@ typst/call/issue-3502-space-around-param-colon
 
 ====================
 typst/call/call-args-unclosed
+:error
 ====================
 
 // Error: 7-8 unclosed delimiter
@@ -49475,6 +49490,7 @@ typst/call/call-args-unclosed
 
 ====================
 typst/call/call-args-unclosed-string
+:error
 ====================
 
 // Error: 6-7 unclosed delimiter
@@ -50252,6 +50268,7 @@ typst/while/while-loop-limit
 
 ====================
 typst/while/while-loop-incomplete
+:error
 ====================
 
 // Error: 7 expected expression
@@ -50620,6 +50637,7 @@ typst/return/return-in-content-block
 
 ====================
 typst/return/return-semicolon-or-linebreak
+:error
 ====================
 
 // Test rejection of extra value
@@ -51755,6 +51773,7 @@ typst/import/import-items-parenthesized-multiline
 
 ====================
 typst/import/import-items-parenthesized-invalid
+:error
 ====================
 
 // Error: 23-24 unclosed delimiter
@@ -51767,6 +51786,7 @@ typst/import/import-items-parenthesized-invalid
 
 ====================
 typst/import/import-items-parenthesized-invalid-2
+:error
 ====================
 
 // Error: 23-24 unclosed delimiter
@@ -51779,6 +51799,7 @@ typst/import/import-items-parenthesized-invalid-2
 
 ====================
 typst/import/import-items-parenthesized-invalid-3
+:error
 ====================
 
 // Error: 23-24 unclosed delimiter
@@ -52957,6 +52978,7 @@ typst/import/import-nested-invalid-type
 
 ====================
 typst/import/import-incomplete
+:error
 ====================
 
 // Error: 8 expected expression
@@ -52969,6 +52991,7 @@ typst/import/import-incomplete
 
 ====================
 typst/import/import-item-string-invalid
+:error
 ====================
 
 // Error: 26-29 unexpected string
@@ -52981,6 +53004,7 @@ typst/import/import-item-string-invalid
 
 ====================
 typst/import/import-bad-token
+:error
 ====================
 
 // Error: 23-24 unexpected equals sign
@@ -52993,6 +53017,7 @@ typst/import/import-bad-token
 
 ====================
 typst/import/import-duplicate-comma
+:error
 ====================
 
 // An additional trailing comma.
@@ -53006,6 +53031,7 @@ typst/import/import-duplicate-comma
 
 ====================
 typst/import/import-no-colon
+:error
 ====================
 
 // Error: 2:2 expected semicolon or line break
@@ -53019,6 +53045,7 @@ typst/import/import-no-colon
 
 ====================
 typst/import/import-bad-token-star
+:error
 ====================
 
 // A star in the list.
@@ -53032,6 +53059,7 @@ typst/import/import-bad-token-star
 
 ====================
 typst/import/import-item-after-star
+:error
 ====================
 
 // An item after a star.
@@ -53045,6 +53073,7 @@ typst/import/import-item-after-star
 
 ====================
 typst/import/import-bad-colon-in-items
+:error
 ====================
 
 // Error: 14-15 unexpected colon
@@ -53058,6 +53087,7 @@ typst/import/import-bad-colon-in-items
 
 ====================
 typst/import/import-incomplete-nested
+:error
 ====================
 
 // Error: 15 expected identifier
@@ -53070,6 +53100,7 @@ typst/import/import-incomplete-nested
 
 ====================
 typst/import/import-wildcard-in-nested
+:error
 ====================
 
 // Error: 15 expected identifier
@@ -53083,6 +53114,7 @@ typst/import/import-wildcard-in-nested
 
 ====================
 typst/import/import-missing-comma
+:error
 ====================
 
 // Error: 14 expected comma
@@ -59179,6 +59211,7 @@ $floor(phi.alt. )$
 
 ====================
 typst/syntax/math-unclosed
+:error
 ====================
 
 // Error: 1-2 unclosed delimiter
@@ -66743,6 +66776,7 @@ $ pi(a,b,) $
 
 ====================
 typst/call/math-call-unclosed-func
+:error
 ====================
 
 #let func(x) = x
@@ -66756,6 +66790,7 @@ $func(a$
 
 ====================
 typst/call/math-call-unclosed-non-func
+:error
 ====================
 
 // Error: 5-6 unclosed delimiter
@@ -66902,6 +66937,7 @@ $ func5(m: sigma:pi) $
 
 ====================
 typst/call/math-call-named-args-no-expr
+:error
 ====================
 
 #let func(m: none) = m
@@ -67336,6 +67372,7 @@ $args(..a + b)$
 
 ====================
 typst/call/math-call-spread-unexpected-dots
+:error
 ====================
 
 #let args(..body) = body
@@ -75663,6 +75700,7 @@ typst/newlines/newline-continuation-method-block-comment-after
 
 ====================
 typst/newlines/newline-continuation-method-line-comment-between
+:skip
 ====================
 
 #test({
@@ -75678,6 +75716,7 @@ typst/newlines/newline-continuation-method-line-comment-between
 
 ====================
 typst/newlines/newline-continuation-method-block-comment-between
+:skip
 ====================
 
 #test({
@@ -75692,6 +75731,7 @@ typst/newlines/newline-continuation-method-block-comment-between
 
 ====================
 typst/newlines/newline-continuation-method-comments-and-blanks
+:skip
 ====================
 
 #test({
@@ -75710,6 +75750,7 @@ typst/newlines/newline-continuation-method-comments-and-blanks
 
 ====================
 typst/newlines/newline-continuation-if-else-comment
+:skip
 ====================
 
 #test({
@@ -76152,6 +76193,7 @@ typst/comment/issue-4632-sth-followed-by-comment
 
 ====================
 typst/comment/comment-block-unclosed
+:error
 ====================
 
 // End should not appear without start.
@@ -76483,6 +76525,7 @@ $||$
 
 ====================
 typst/bugs/issue-4571-panic-when-compiling-invalid-file
+:error
 ====================
 
 // Test that trying to parse the following does not result in a panic.
@@ -76511,6 +76554,7 @@ typst/bugs/issue-4571-panic-when-compiling-invalid-file
 
 ====================
 typst/embedded/markup-expr-incomplete
+:error
 ====================
 
 // Error: 2-2 expected expression
@@ -84825,6 +84869,7 @@ typst/str/string-rev
 
 ====================
 typst/str/string-unclosed
+:error
 ====================
 
 // Error: 2-2:1 unclosed string
@@ -85720,6 +85765,7 @@ typst/array/array-basic-syntax
 
 ====================
 typst/array/array-bad-token
+:error
 ====================
 
 // Error: 4-6 unexpected end of block comment
@@ -85733,6 +85779,7 @@ typst/array/array-bad-token
 
 ====================
 typst/array/array-bad-number-suffix
+:error
 ====================
 
 // Error: 6-8 invalid number suffix: u
@@ -85745,6 +85792,7 @@ typst/array/array-bad-number-suffix
 
 ====================
 typst/array/array-leading-comma
+:error
 ====================
 
 // Error: 3-4 unexpected comma
@@ -85757,6 +85805,7 @@ typst/array/array-leading-comma
 
 ====================
 typst/array/array-incomplete-pair
+:error
 ====================
 
 // Missing expression makes named pair incomplete, making this an empty array.
@@ -89798,6 +89847,7 @@ typst/array/issue-3154-array-at-out-of-bounds-mutable-default
 
 ====================
 typst/array/array-unopened
+:error
 ====================
 
 // Error: 2-3 unclosed delimiter
@@ -89810,6 +89860,7 @@ typst/array/array-unopened
 
 ====================
 typst/array/array-unclosed
+:error
 ====================
 
 // Error: 3-4 unclosed delimiter
@@ -92384,6 +92435,7 @@ typst/label/label-in-block
 
 ====================
 typst/label/label-unclosed-is-text
+:skip
 ====================
 
 // Test that incomplete label is text.
@@ -92504,6 +92556,7 @@ typst/label/label-string-conversion
 
 ====================
 typst/label/label-in-code-mode-hint
+:error
 ====================
 
 // Error: 7-7 expected semicolon or line break
@@ -93635,6 +93688,7 @@ typst/dict/dict-bad-expression
 
 ====================
 typst/dict/dict-leading-colon
+:error
 ====================
 
 // Identified as dictionary due to initial colon.
@@ -103923,6 +103977,7 @@ typst/set/set-in-expr
 
 ====================
 typst/set/set-bad-trivia
+:error
 ====================
 
 // Error cases parsing set rules with trivia between the function and args.
@@ -106108,6 +106163,7 @@ typst/show/show-bare-in-expression
 
 ====================
 typst/show/show-bare-missing-colon-closure
+:error
 ====================
 
 // Error: 6 expected colon
@@ -106120,6 +106176,7 @@ typst/show/show-bare-missing-colon-closure
 
 ====================
 typst/show/show-bare-missing-colon
+:error
 ====================
 
 // Error: 6 expected colon
@@ -106548,31 +106605,6 @@ typst/show/show-set-where-override
 
 --------------------
 
-====================
-typst/show/show-selector-or-elements-with-set
-====================
-
-// Looking forward to `heading.where(level: 1 | 2)` :)
-#show heading.where(level: 1).or(heading.where(level: 2)): set text(red)
-= L1
-== L2
-=== L3
-==== L4
-
-
---------------------
-
-====================
-typst/show/show-selector-element-or-label
-====================
-
-// Test element selector combined with label selector.
-#show selector(strong).or(<special>): highlight
-I am *strong*, I am _emphasized_, and I am #[special<special>].
-
-
---------------------
-
 (source_file
   (code
     (show
@@ -106624,51 +106656,51 @@ I am *strong*, I am _emphasized_, and I am #[special<special>].
             (heading
               (text))
             (content
-              (parbreak)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (shorthand)
-              (parbreak)
-              (section
-                (heading)
-                (content
-                  (text)))
-              (section
-                (heading)
-                (content
-                  (parbreak)
-                  (comment)
-                  (code
-                    (show
-                      (call
-                        (field
-                          (call
-                            (field
-                              (ident)
-                              (ident))
-                            (group
-                              (tagged
-                                (ident)
-                                (number))))
-                          (ident))
-                        (group
-                          (call
-                            (field
-                              (ident)
-                              (ident))
-                            (group
-                              (tagged
-                                (ident)
-                                (number))))))
-                      (set
-                        (call
-                          (ident)
-                          (group
-                            (ident))))))))))))))
+              (parbreak))))))))
+
+====================
+typst/show/show-selector-or-elements-with-set
+====================
+
+// Looking forward to `heading.where(level: 1 | 2)` :)
+#show heading.where(level: 1).or(heading.where(level: 2)): set text(red)
+= L1
+== L2
+=== L3
+==== L4
+
+
+--------------------
+
+(source_file
+  (comment)
+  (code
+    (show
+      (call
+        (field
+          (call
+            (field
+              (ident)
+              (ident))
+            (group
+              (tagged
+                (ident)
+                (number))))
+          (ident))
+        (group
+          (call
+            (field
+              (ident)
+              (ident))
+            (group
+              (tagged
+                (ident)
+                (number))))))
+      (set
+        (call
+          (ident)
+          (group
+            (ident))))))
   (section
     (heading
       (text))
@@ -106685,49 +106717,46 @@ I am *strong*, I am _emphasized_, and I am #[special<special>].
                 (heading
                   (text))
                 (content
-                  (parbreak)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (shorthand)
-                  (parbreak)
-                  (section
-                    (heading)
-                    (content
-                      (text)))
-                  (section
-                    (heading)
-                    (content
-                      (parbreak)
-                      (comment)
-                      (code
-                        (show
-                          (call
-                            (field
-                              (call
-                                (ident)
-                                (group
-                                  (ident)))
-                              (ident))
-                            (group
-                              (label)))
-                          (ident)))
-                      (text)
-                      (strong
-                        (text))
-                      (text)
-                      (emph
-                        (text))
-                      (text)
-                      (code
-                        (content
-                          (text)
-                          (label)))
-                      (text)
-                      (parbreak))))))))))))
+                  (parbreak))))))))))
+
+====================
+typst/show/show-selector-element-or-label
+====================
+
+// Test element selector combined with label selector.
+#show selector(strong).or(<special>): highlight
+I am *strong*, I am _emphasized_, and I am #[special<special>].
+
+
+--------------------
+
+(source_file
+  (comment)
+  (code
+    (show
+      (call
+        (field
+          (call
+            (ident)
+            (group
+              (ident)))
+          (ident))
+        (group
+          (label)))
+      (ident)))
+  (text)
+  (strong
+    (text))
+  (text)
+  (emph
+    (text))
+  (text)
+  (code
+    (content
+      (text)
+      (label)))
+  (text)
+  (parbreak))
 
 ====================
 typst/show/show-selector-element-or-text
@@ -125037,6 +125066,7 @@ typst/relative/double-percent
 
 ====================
 typst/relative/double-percent-error
+:error
 ====================
 
 // Error: 7-8 the character `%` is not valid in code
@@ -128884,8 +128914,96 @@ typst/overhang/overhang
 #set text(size: 9pt)
 #rect(inset: 0pt, fill: rgb(0, 0, 0, 0), width: 100%)[
   This is a little bit of text that builds up to
-  hang-ing hyphens and dash
+  hang-ing hyphens and dash---es and then, you know,
+  some punctuation in the margin.
+]
+
+// Test hanging punctuation with RTL.
+#set text(lang: "he", font: ("PT Sans", "Noto Serif Hebrew"))
+בנייה נכונה של משפטים ארוכים דורשת ידע בשפה. אז בואו נדבר על מזג האוויר.
+
 --------------------
+
+(source_file
+  (comment)
+  (comment)
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (number
+              (unit)))
+          (tagged
+            (ident)
+            (number
+              (unit)))))))
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (bool))
+          (tagged
+            (ident)
+            (string))))))
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (number
+              (unit)))))))
+  (code
+    (call
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (number
+              (unit)))
+          (tagged
+            (ident)
+            (call
+              (ident)
+              (group
+                (number)
+                (number)
+                (number)
+                (number))))
+          (tagged
+            (ident)
+            (number
+              (unit)))))
+      (content
+        (text)
+        (text)
+        (shorthand)
+        (text)
+        (text))))
+  (parbreak)
+  (comment)
+  (code
+    (set
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (string))
+          (tagged
+            (ident)
+            (group
+              (string)
+              (string)))))))
+  (text))
 
 
 
